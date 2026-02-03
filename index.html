@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulsePlay — YouTube Music Player</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Now streaming from YouTube</p>
+        <h1>PulsePlay</h1>
+        <p class="subtitle">An immersive, minimal music player powered by the YouTube IFrame API.</p>
+      </div>
+      <div class="hero-badge">
+        <span>HD Audio</span>
+        <span>Live Visuals</span>
+      </div>
+    </header>
+
+    <main class="player-grid">
+      <section class="player-card">
+        <div class="player-shell">
+          <div id="player" class="player-video"></div>
+          <div class="visualizer">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="meta">
+          <div>
+            <p class="track-title" id="track-title">Loading…</p>
+            <p class="track-artist" id="track-artist">YouTube Mix</p>
+          </div>
+          <span class="chip" id="track-tag">Auto</span>
+        </div>
+
+        <div class="progress">
+          <span id="current-time">0:00</span>
+          <div class="progress-bar" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span id="duration">0:00</span>
+        </div>
+
+        <div class="controls">
+          <button class="ghost" id="prev-btn" aria-label="Previous track">⏮</button>
+          <button class="primary" id="play-btn" aria-label="Play or pause">▶️</button>
+          <button class="ghost" id="next-btn" aria-label="Next track">⏭</button>
+          <button class="ghost" id="mute-btn" aria-label="Mute">🔈</button>
+          <input type="range" id="volume-slider" min="0" max="100" value="80" aria-label="Volume" />
+        </div>
+      </section>
+
+      <section class="playlist-card">
+        <div class="playlist-header">
+          <h2>Featured Queue</h2>
+          <button class="ghost" id="shuffle-btn">Shuffle</button>
+        </div>
+        <ul id="playlist" class="playlist"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
+</html>
